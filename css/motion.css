@@ -1,0 +1,141 @@
+@charset "UTF-8";
+/* CSS Document */
+
+/* 滑過放大效果 start */
+.grow {
+  transition-duration: 0.3s; /* 花費時間 3s表示3秒；0.3表示3毫秒  */
+  transition-property: all; /* 轉場效果 */
+  transition-timing-function: ease; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  transition-delay: 0s; /* 設定延遲 */
+}
+.grow:hover {
+  transform: scale(1.02); /* 1是原樣 數字越大放越大 */
+}
+/* 轉滑過放大效果 end */
+
+
+/* 滑過縮小效果 start */
+.shrink {
+  transition-duration: 0.3s; /* 花費時間 3s表示3秒；0.3表示3毫秒 */
+  transition-property: all; /* 轉場效果 */
+  transition-timing-function: ease; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  transition-delay: 0s; /* 設定延遲 */
+}
+.shrink:hover {
+  transform: scale(0.98); /* 1是原樣 數字越小縮越小 */
+}
+/* 滑過縮小效果 end */
+
+
+
+
+/* 滑過縮小再放大效果 start */
+@keyframes push {
+  50% {
+    transform: scale(0.98); /* 1是原樣 數字越小縮越小 */
+  }
+  100% {
+    transform: scale(1); 
+  }
+}
+
+.push:hover {
+  animation-name: push; /* 名稱 */
+  animation-duration: 0.3s; /* 花費時間 3s表示3秒；0.3表示3毫秒 */
+  animation-timing-function: linear; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  animation-iteration-count: 1; /* 播放次數 infinite無限次 */
+}
+/* 滑過縮小再放大效果 end */
+
+
+
+
+/* 滑過放大再縮小效果 start */
+@keyframes pop {
+  50% {
+    transform: scale(1.02); /* 1是原樣 數字越大放越大 */
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop:hover {
+  animation-name: pop; /* 名稱 */
+  animation-duration: 0.3s; /* 花費時間 3s表示3秒；0.3表示3毫秒 */
+  animation-timing-function: linear; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  animation-iteration-count: 1; /* 播放次數 infinite無限次 */
+}
+/* 滑過放大再縮小效果 end */
+
+
+
+/* 滑過旋轉效果 start */
+.rotate {
+  transition-duration: 0.3s;
+  transition-property: all; /* 轉場效果 */
+  transition-timing-function: ease; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+}
+.rotate:hover {
+  transform: rotate(4deg); /* 正數順時針,負數逆時針 */
+}
+/* 旋轉效果 end */
+
+
+
+/* 淡入效果 start */
+
+.fadeIn {
+  opacity:0;
+  animation: fadein 1s;	/* 1.套入動畫名 2.動畫秒數 */
+  animation-timing-function: linear; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  animation-delay: 0.5s; /* 設定時間延遲 */
+  animation-fill-mode:both;
+}
+
+@keyframes fadein {
+	0% {
+        opacity:0;
+		transform: translateY(-60px);
+    }
+
+	    100% {
+        opacity:1;
+		transform: translateY(-0px);
+    }
+}
+
+
+/* 淡入效果 end */
+
+
+
+/* 重複淡入效果 start */ 
+/* 需注意秒數關聯延遲播放,如設定播放時間6s,播放到18%就跑完剩下到100%之間就是延遲時間  */
+.fadeInRe {
+  opacity:0; 
+  animation: fadeinre 6s;	/* 1.套入動畫名 2.動畫秒數 需注意秒數關聯延遲播放  */
+  animation-timing-function: linear; /* 速度變化 1.ease加速再減速 2.linear等速 3.ease-in慢慢加速 4.ease-out慢慢減速 5.ease-in-out對稱的加速再減速 */
+  animation-delay: 0.5s; /* 設定時間延遲 */
+  animation-fill-mode:both;
+  animation-iteration-count:infinite; /* 設定播放次數 */
+}
+
+@keyframes fadeinre {
+	0% {
+        opacity:0; /* 透明度 */
+		transform: translateY(-60px); /* y軸移動 */
+    }
+	
+    18% {
+        opacity:1; /* 透明度 */
+		transform: translateY(-0px); /* y軸移動 */
+    }
+	    100% {
+        opacity:1; /* 透明度 */
+		transform: translateY(-0px); /* y軸移動 */
+    }
+}
+
+
+/* 淡入效果 end */
